@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>GAME SHOP • PS4 Multi-FW Exploit Host</title>
+<style>
+:root{--orange:#ff6500;--pink:#f04491;--cyan:#00c8ff;--green:#00f59b;--panel:#0b0d13;--line:#292d39}
+*{box-sizing:border-box}
+body{margin:0;background:#030303;color:#f4f5fa;font:14px/1.45 Arial,Helvetica,sans-serif;min-height:100vh}
+header{text-align:center;padding:6px 14px 0}
+.brand{font-weight:1000;font-size:29px;letter-spacing:4px;background:linear-gradient(90deg,#ff7a25,#ff6a43,#e95bb0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px #ff5a2522}
+.subtitle{font-size:11px;letter-spacing:1.1px;color:#c6c8d0;margin-top:-1px}
+.pills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:2px auto 0}
+.pill{border:1px solid #087eae;border-radius:20px;padding:2px 9px;color:#42cfff;font-weight:bold;font-size:11px;background:#07131b}
+.pill.green{color:#00f2a1;border-color:#008b65;background:#061710}
+.pill.gold{color:#ffd65a;border-color:#987000;background:#171204}
+.hero{display:flex;justify-content:center;margin:46px auto 34px}
+.hero img{width:min(405px,82vw);height:auto;object-fit:contain;filter:drop-shadow(0 0 22px #ff6b1920)}
+main{width:min(625px,94vw);margin:0 auto}
+.section-title{font-weight:800;margin:0 0 7px 2px}
+.chain{display:flex;flex-wrap:wrap;border:1px solid #303441;border-radius:9px;background:#0a0c12;padding:3px;gap:2px}
+.chain button{border:0;background:transparent;color:#aeb8ca;padding:7px 8px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+.chain button.active{background:#3a1b0b;color:#ff762a;box-shadow:inset 0 0 0 1px #d94d0a,0 0 10px #ff650033}
+.target{display:flex;align-items:center;justify-content:center;gap:8px;margin:7px 0 0;flex-wrap:wrap;font-weight:700}
+select{background:#090b11;color:#ff762a;border:1px solid #8d3c0b;border-radius:8px;padding:6px 28px 6px 10px;font-weight:bold;outline:none;box-shadow:0 0 10px #ff650022}
+.toggle{display:flex;align-items:center;gap:7px;cursor:pointer}
+.toggle input{appearance:none;width:39px;height:21px;border-radius:20px;background:#20283a;border:1px solid #4a5368;position:relative;cursor:pointer}
+.toggle input:before{content:"";position:absolute;width:13px;height:13px;left:3px;top:3px;border-radius:50%;background:#9ba8bb;transition:.2s}
+.toggle input:checked{background:#8b350c;border-color:#ff6500}
+.toggle input:checked:before{left:21px;background:#ffb16b}
+.start-wrap{text-align:center;margin:63px 0 58px}
+.start{border:0;border-radius:13px;padding:11px 27px;background:linear-gradient(100deg,#ff6500,#ffb52e,#ed4b9c);color:#090909;font-weight:1000;letter-spacing:2px;font-size:16px;cursor:pointer;box-shadow:0 0 24px #ff6b2755;min-width:263px}
+.start:active{transform:translateY(1px)}
+.status{display:flex;justify-content:space-between;align-items:center;color:#ff6b16;font-weight:800;font-size:12px;padding:0 4px}
+.percent{color:#00f59b;font-family:monospace}
+.progress{height:8px;border:1px solid #71310e;border-radius:20px;margin:3px 0 5px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6500,#ffb52e,#00f59b);transition:width .3s}
+.log-toggle{display:block;margin:0 auto;background:none;border:0;color:#7d9fc9;text-decoration:underline;font-size:11px;cursor:pointer}
+.log{display:none;background:#080a0e;border:1px solid #252a34;border-radius:7px;color:#9ba7b8;padding:9px;margin-top:8px;font:11px/1.6 Consolas,monospace;max-height:130px;overflow:auto}
+footer{position:fixed;bottom:9px;left:0;right:0;text-align:center;color:#8a94a6;font-size:11px}
+footer strong{color:#e7e9ef}
+@media(max-width:520px){.hero{margin:35px auto 28px}.chain{justify-content:center}.chain button{flex:1 1 46%}.start-wrap{margin:48px 0}.brand{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">GAME SHOP</div>
+  <div class="subtitle">PS4 EXPLOIT SUITE • ALL-IN-ONE UNIFIED HOST (7.00 – 13.52)</div>
+  <div class="pills">
+    <span class="pill">💻 PC Simulation Mode</span>
+    <span class="pill">⚙️ Engine: POOPS / RTHDR (13.xx)</span>
+    <span class="pill green">🛡️ 100% Offline Ready</span>
+    <span class="pill gold">👑 GoldHEN Ready</span>
+  </div>
+</header>
+
+<div class="hero"><img src="assets/game-shop-logo.jpg" alt="GAME SHOP controller logo"></div>
+
+<main>
+  <div class="section-title">⚙️ Exploit Chain:</div>
+  <div class="chain" id="chains">
+    <button class="active" data-chain="Auto (Smart)">Auto (Smart)</button>
+    <button data-chain="Poops/RTHDR (13.02-13.52)">Poops/RTHDR (13.02-13.52)</button>
+    <button data-chain="Poops (12.50-13.00)">Poops (12.50-13.00)</button>
+    <button data-chain="Lapse (10.00-12.02)">Lapse (10.00-12.02)</button>
+    <button data-chain="PSFree (7.00-9.60)">PSFree (7.00-9.60)</button>
+  </div>
+  <div class="target">
+    <label for="firmware">Target FW:</label>
+    <select id="firmware">
+      <option value="Auto Detect">Auto Detect</option>
+      <option>7.00</option><option>7.01</option><option>7.02</option><option>7.50</option>
+      <option>7.51</option><option>7.55</option><option>8.00</option><option>8.03</option>
+      <option>8.10</option><option>8.50</option><option>8.52</option><option>9.00</option>
+      <option>9.03</option><option>9.04</option><option>9.50</option><option>9.60</option>
+      <option>10.00</option><option>10.01</option><option>10.50</option><option>10.70</option>
+      <option>10.71</option><option>11.00</option><option>11.02</option><option>11.50</option>
+      <option>11.00</option><option>12.00</option><option>12.02</option><option>12.50</option>
+      <option>12.52</option><option>13.00</option><option>13.02</option><option>13.04</option>
+      <option>13.20</option><option>13.50</option><option>13.50</option><option>13.52</option>
+      <option>14.00</option><option>14.02</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="auto"><span>Auto Exploit</span></label>
+  </div>
+
+  <div class="start-wrap">
+    <button class="start" id="start">🚀 START JAILBREAK</button>
+  </div>
+
+  <div class="status">
+    <span id="statusText">⚡ System initialized &amp; ready. Click Start Jailbreak to begin.</span>
+    <span class="percent" id="percent">0%</span>
+  </div>
+  <div class="progress"><span id="bar"></span></div>
+  <button class="log-toggle" id="logToggle">Show / Hide Console Log</button>
+  <div class="log" id="log">[GAME SHOP] Interface loaded.<br>[INFO] This is a recreated front-end preview.<br>[INFO] No exploit or payload is executed by this demo.</div>
+</main>
+
+<footer><strong>GAME SHOP HOST (7.00 - 13.52)</strong> • Developed &amp; Maintained by Game Shop Team</footer>
+<script>
+const chainButtons=[...document.querySelectorAll('#chains button')];
+chainButtons.forEach(b=>b.addEventListener('click',()=>{
+  chainButtons.forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  addLog('Selected chain: '+b.dataset.chain);
+}));
+const log=document.getElementById('log');
+function addLog(s){log.innerHTML += '<br>['+new Date().toLocaleTimeString()+'] '+s;log.scrollTop=log.scrollHeight;}
+document.getElementById('logToggle').onclick=()=>log.style.display=log.style.display==='block'?'none':'block';
+document.getElementById('start').onclick=()=>{
+  const fw=document.getElementById('firmware').value;
+  document.getElementById('statusText').textContent='⚠️ Preview only — no exploit payload is installed.';
+  document.getElementById('percent').textContent='0%';
+  document.getElementById('bar').style.width='0%';
+  addLog('Start requested for firmware '+fw+'. Demo mode does not execute jailbreak code.');
+};
+document.getElementById('auto').onchange=e=>addLog('Auto Exploit '+(e.target.checked?'enabled in UI':'disabled in UI')+'.');
+</script>
+</body></html>
